@@ -27,6 +27,7 @@ include(CTest)
 option(ENABLE_CURL_CLIENT "Enable cURL client module" ON)
 option(ENABLE_HTTPD "Enable httpd module" ON)
 option(ENABLE_PROCESS "Enable process module" ON)
+option(ENABLE_WAL "Enable WAL module" ON)
 option(ENABLE_APS_SOLVER "Enable APS solver executable" OFF)
 
 if(NOT UNIX)
@@ -78,6 +79,10 @@ endif()
 
 if(ENABLE_PROCESS)
     add_subdirectory(process)
+endif()
+
+if(ENABLE_WAL)
+    add_subdirectory(wal)
 endif()
 
 if(NOT ENABLE_HTTPD)

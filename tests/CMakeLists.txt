@@ -21,3 +21,30 @@ target_link_libraries(run_tests
 
 include(GoogleTest)
 gtest_discover_tests(run_tests)
+
+if(ENABLE_WAL)
+    add_executable(wal_tests
+        test_main.cpp
+
+        wal_record_codec_test.cpp
+        wal_segment_test.cpp
+        wal_core_test.cpp
+        wal_group_commit_test.cpp
+    )
+
+    target_compile_options(wal_tests PRIVATE
+        -Wall
+        -Wextra
+        -Werror
+    )
+
+    target_link_libraries(wal_tests
+        PRIVATE
+            gtest
+            gtest_main
+
+            wal
+    )
+
+    gtest_discover_tests(wal_tests)
+endif()
