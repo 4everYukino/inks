@@ -3,34 +3,47 @@ include_directories(
     ${CMAKE_CURRENT_SOURCE_DIR}
 )
 
-add_library(process SHARED
-    process_handler.cpp
-    process_killer.cpp
-    process_manager.cpp
+find_package(Threads REQUIRED)
 
-    aps_finished_storage.cpp
-    aps_p90_estimator.cpp
-    aps_pending_queue.cpp
-    aps_scheduler.cpp
+add_library(process SHARED
+    process_spawner.cpp
+    process_pipes.cpp
+    child_process.cpp
+    child_reaper.cpp
+    process_engine.cpp
 )
 
-target_link_libraries(process PRIVATE spdlog)
+target_compile_options(process PRIVATE
+    -Wall
+    -Wextra
+    -Werror
+)
+
+target_link_libraries(process
+    PUBLIC
+        Threads::Threads
+    PRIVATE
+        spdlog
+)
 
 set_target_properties(process PROPERTIES
-        INSTALL_RPATH "$ORIGIN")
+    INSTALL_RPATH "$ORIGIN"
+)
 
 install(TARGETS process
-        RUNTIME DESTINATION "${PRODUCT_INSTALL_ROOT}" COMPONENT Runtime
-        LIBRARY DESTINATION "${PRODUCT_INSTALL_ROOT}" COMPONENT Runtime
-        ARCHIVE DESTINATION "${PRODUCT_INSTALL_ROOT}" COMPONENT Runtime)
+    RUNTIME DESTINATION "${PRODUCT_INSTALL_ROOT}" COMPONENT Runtime
+    LIBRARY DESTINATION "${PRODUCT_INSTALL_ROOT}" COMPONENT Runtime
+    ARCHIVE DESTINATION "${PRODUCT_INSTALL_ROOT}" COMPONENT Runtime
+)
 
-if (ENABLE_APS_SOLVER)
+if(ENABLE_APS_SOLVER)
     add_executable(aps_solver
         aps_solver.cpp
     )
 
     install(TARGETS aps_solver
-            RUNTIME DESTINATION "${PRODUCT_INSTALL_ROOT}" COMPONENT Runtime
-            LIBRARY DESTINATION "${PRODUCT_INSTALL_ROOT}" COMPONENT Runtime
-            ARCHIVE DESTINATION "${PRODUCT_INSTALL_ROOT}" COMPONENT Runtime)
+        RUNTIME DESTINATION "${PRODUCT_INSTALL_ROOT}" COMPONENT Runtime
+        LIBRARY DESTINATION "${PRODUCT_INSTALL_ROOT}" COMPONENT Runtime
+        ARCHIVE DESTINATION "${PRODUCT_INSTALL_ROOT}" COMPONENT Runtime
+    )
 endif()
