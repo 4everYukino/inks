@@ -48,3 +48,28 @@ if(ENABLE_WAL)
 
     gtest_discover_tests(wal_tests)
 endif()
+
+if(ENABLE_PROCESS)
+    add_executable(process_tests
+        test_main.cpp
+
+        process_io_test.cpp
+        process_lifecycle_test.cpp
+    )
+
+    target_compile_options(process_tests PRIVATE
+        -Wall
+        -Wextra
+        -Werror
+    )
+
+    target_link_libraries(process_tests
+        PRIVATE
+            gtest
+            gtest_main
+
+            process
+    )
+
+    gtest_discover_tests(process_tests)
+endif()
